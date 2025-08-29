@@ -1,0 +1,36 @@
+﻿@page
+@model WebSandwichUI.Pages.SwListModel
+@{
+    ViewData["Title"] = "Sandwich List";
+}
+
+<h1>Sandwich List</h1>
+<table class="table mt-5">
+    <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Delete</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach( var sandwich in  Model.SwList)
+        {
+            <tr>
+                <td>@sandwich.Name</td>
+                <td>@($"{sandwich.Price:C}")</td>
+                <td>
+                    <div class="d-flex">
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@sandwich.Id">
+                            <button class="btn btn-danger">Delete</button>
+                        </form>
+                        <a asp-page="Edit" asp-route-id="@sandwich.Id" class="btn btn-warning btn-sm">Edit</a>
+                    </div>
+                    
+                    
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
